@@ -1,5 +1,28 @@
 # CHANGELOG.md
 
+## [3.1.0] - 2026-12-20
+
+### Added
+
+- Native Windows x64 MSI installer.
+- Native macOS PKG installer.
+- Cross-platform ZIP and TAR.GZ distribution packages.
+- Automated builds and validation for Windows, macOS and Linux.
+- Dedicated third-party license and attribution notices.
+- Central VERSION file.
+
+### Changed
+
+- Simplified project licensing to the MIT License.
+- Updated contribution guidelines and licensing documentation.
+- Improved README with community, support and contact sections.
+- Standardized semantic versioning.
+
+### License
+
+- MIT License for this release.
+- Third-party components remain subject to their respective licenses.
+
 ## v003.0.0 — Remove Marketplace/Plugin System; Native OpenCode Support
 
 - **Breaking:** removed the Claude Code Plugin Marketplace distribution entirely — deleted `.claude-plugin/marketplace.json`, the nested `board-of-directors/` plugin package (`.claude-plugin/plugin.json`, `agents/<name>/AGENT.md`, `skills/<name>/SKILL.md`), and the generator/validator that produced it (`scripts/sync_content_trees.py`, `scripts/_content_trees.py`, `scripts/validate_plugin_structure.py`). There is no more `/plugin install` path and no more ECC-harness plugin registration; the project is used exclusively by cloning and opening the folder directly.
