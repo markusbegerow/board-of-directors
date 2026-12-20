@@ -67,3 +67,21 @@ This repository has **no build/sync script and no plugin system**. Every agent a
 ## Code of Conduct
 
 See `CODE_OF_CONDUCT.md`.
+
+## Contribution Licensing
+
+By submitting a contribution to this project, you agree
+that your contribution is licensed under the
+[MIT License](LICENSE).
+
+You confirm that you have the necessary rights to submit
+your contribution under these terms.
+
+Third-party materials must be clearly identified, properly
+attributed and distributed in accordance with their
+applicable license terms.
+
+Contributors retain copyright in their respective
+contributions.
+
+No separate Contributor License Agreement (CLA) is required.
