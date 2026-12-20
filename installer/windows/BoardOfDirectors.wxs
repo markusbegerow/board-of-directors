@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package
+    Name="Board of Directors"
+    Manufacturer="Markus Begerow"
+    Version="$(var.ProductVersion)"
+    UpgradeCode="D7E2CB47-1F24-45ED-8B60-53A8A97CD012"
+    Scope="perMachine">
+
+    <SummaryInformation
+      Description="Board of Directors - AI-powered strategic decision framework"
+      Manufacturer="Markus Begerow" />
+
+    <MajorUpgrade
+      DowngradeErrorMessage="A newer version of Board of Directors is already installed." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Board of Directors" />
+    </StandardDirectory>
+
+    <Feature Id="MainFeature"
+             Title="Board of Directors"
+             Level="1">
+      <ComponentGroupRef Id="ProjectFiles" />
+    </Feature>
+
+  </Package>
+
+  <Fragment>
+
+    <ComponentGroup Id="ProjectFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PayloadDir)\**" />
+    </ComponentGroup>
+
+  </Fragment>
+
+</Wix>
