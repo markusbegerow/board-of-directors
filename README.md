@@ -108,7 +108,26 @@ their respective licenses.
 - `EVAL_RESULTS.md` - Quality evaluation status.
 - `SKILLS.md` - Flat index of all skills and agents.
 
-## Contact
+## 🙋‍♂️ Get Involved
 
-- [Markus Begerow on LinkedIn](https://linkedin.com/in/markusbegerow)
-- [GitHub](https://github.com/markusbegerow)
+If you encounter any issues, have questions, or want to contribute:
+
+- 🐛 [Report bugs](https://github.com/markusbegerow/board-of-directors/issues)
+- 💡 [Request features](https://github.com/markusbegerow/board-of-directors/issues)
+- 🤝 [Contribute to the project](CONTRIBUTING.md)
+- ⭐ Star the repo if you find it useful!
+
+## ☕ Support the Project
+
+If you like this project, support further development by sharing it or buying me a coffee:
+
+[![Share on LinkedIn](https://img.shields.io/badge/💼-Share%20on%20LinkedIn-blue)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fmarkusbegerow%2Fboard-of-directors)
+
+[![Buy Me a Coffee](https://img.shields.io/badge/☕-Buy%20me%20a%20coffee-yellow)](https://paypal.me/MarkusBegerow?country.x=DE&locale.x=de_DE)
+
+## 📬 Contact
+
+- 🌐 [Website](https://www.markus-begerow.de)
+- 🧑‍💻 [LinkedIn](https://linkedin.com/in/markusbegerow)
+- 💾 [GitHub](https://github.com/markusbegerow)
+- ✉️ [X (Twitter)](https://x.com/markusbegerow)
