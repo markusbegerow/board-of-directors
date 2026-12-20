@@ -1,59 +1,163 @@
-# Installation Guide (Mac / Windows)
+# Installation Guide (Windows / macOS / Linux)
 
-This guide is for people without a development background who want to use this repository with Claude Code, Codex CLI, or OpenCode.
+This guide explains how to set up Board of Directors
+with Claude Code, Codex CLI or OpenCode.
 
-## Clone and Open the Folder
+## Prerequisites
 
-There is no plugin, no marketplace, and no install command — cloning the repository and opening it as your project directory is the whole setup, in any of the three tools.
+- Access to Claude Code, Codex CLI or OpenCode.
+- Git (optional, for cloning the repository).
+- Access to a compatible AI model through your chosen tool.
 
-### Prerequisites
+## 1. Installation Packages
 
-- Access to Claude Code, Codex CLI, or OpenCode.
-- Git (to clone the repository), or use the ZIP download option on the repository page.
+Prebuilt packages are available on the
+[GitHub Releases page](https://github.com/markusbegerow/board-of-directors/releases).
 
-### Steps on Windows
+| Platform | Package |
+| --- | --- |
+| Windows (x64) | `.msi` |
+| macOS | `.pkg` |
+| Linux | `.tar.gz` or `.zip` |
+| All platforms | `.zip` |
 
-1. Install Git if not already present: download from the official Git website and run the installer.
-2. Open Command Prompt or PowerShell.
-3. Navigate to your desired working folder.
-4. Clone the repository:
-   ```
-   git clone https://github.com/markusbegerow/board-of-directors
-   ```
-   Alternatively: click "Code" → "Download ZIP" on the repository page, then extract the ZIP.
-5. Open Claude Code, Codex CLI, or OpenCode and select the cloned/extracted folder as the working directory.
-6. The project ruleset loads automatically:
-   - **Claude Code** reads `CLAUDE.md` (which imports `AGENTS.md`); `.claude/agents/` and `.claude/skills/` become available immediately.
-   - **Codex CLI** reads `AGENTS.md`; `.agents/skills/` becomes the project skill catalog.
-   - **OpenCode** reads `AGENTS.md`; it picks up `.claude/skills/`, `.agents/skills/`, `.opencode/agent/`, and `.opencode/command/` automatically.
+### Windows
 
-### Steps on macOS
+1. Download the MSI installer.
+2. Run the installer.
+3. Locate the installed project files.
 
-1. Open Terminal.
-2. Git is usually pre-installed on macOS; alternatively install it via Homebrew (`brew install git`).
-3. Navigate to your desired working folder and clone or extract the repository.
-4. Open your tool of choice and select the folder as the working directory — same automatic behavior as above.
+Default installation directory:
 
----
+`C:\Program Files\Board of Directors`
 
-## First Test
+### macOS
 
-1. Follow `QUICKSTART.md`.
-2. Run a simple decision question using natural language: "Use the Board of Directors orchestrator. Decision question: Should we build or buy our data infrastructure?" — or `/board [question]` in Claude Code / OpenCode.
+1. Download the PKG installer.
+2. Run the installer.
+3. Locate the installed project files.
+
+Default installation directory:
+
+`/Library/Application Support/Board of Directors`
+
+### Linux and Portable Installation
+
+1. Download the ZIP or TAR.GZ archive.
+2. Extract it into a directory of your choice.
+
+### Important
+
+Copy the installed project files, including hidden configuration
+directories, into your own writable workspace before using them.
+
+The installers provide the Board of Directors project files,
+agents, skills, references and documentation.
+
+They do not install AI models, AI coding tools or API credentials,
+and do not modify global agent configurations.
+
+## 2. Alternative: Clone the Repository
+
+Board of Directors can also be used directly from its source code.
+No additional plugin or marketplace installation is required.
+
+Open PowerShell or Terminal and run:
+
+    git clone https://github.com/markusbegerow/board-of-directors.git
+    cd board-of-directors
+
+Alternatively, select "Code" → "Download ZIP" on the GitHub
+repository page and extract the archive.
+
+## 3. Open Your Workspace
+
+Open Claude Code, Codex CLI or OpenCode using the project
+folder as your working directory.
+
+### Claude Code
+
+- Reads `CLAUDE.md`, which imports `AGENTS.md`.
+- Discovers agents in `.claude/agents/`.
+- Discovers skills in `.claude/skills/`.
+
+### Codex CLI
+
+- Reads `AGENTS.md`.
+- Discovers project skills in `.agents/skills/`.
+
+### OpenCode
+
+- Reads `AGENTS.md`.
+- Discovers skills in `.claude/skills/` and `.agents/skills/`.
+- Discovers subagents in `.opencode/agent/`.
+- Discovers commands in `.opencode/command/`.
+
+## 4. First Test
+
+1. Follow [QUICKSTART.md](QUICKSTART.md).
+2. Run a simple decision question:
+
+   "Use the Board of Directors orchestrator.
+   Decision question: Should we build or buy our data infrastructure?"
+
+   Alternatively, use `/board [question]` in Claude Code or OpenCode.
+
 3. Check that the output includes:
+
    - The archetype disclaimer at the top.
    - A list of the selected directors and why they were chosen.
    - Individual director votes (thesis, argument, risk, next step).
    - A conflict matrix.
-   - A synthesised decision proposal with a labelled recommendation (Act Now / Pilot / Investigate Further / Discard).
+   - A synthesised decision proposal with a labelled recommendation
+     (Act Now / Pilot / Investigate Further / Discard).
 
-## Common Issues
+## 5. Package Verification
 
-- **Context not active:** Check that the selected folder actually contains `CLAUDE.md` / `AGENTS.md` at its root.
-- **Skill not found:** Use the skill name exactly as listed in `SKILLS.md`. Names are kebab-case, lowercase.
-- **Agent not loading (Claude Code):** Confirm `.claude/agents/<name>.md` exists and its YAML frontmatter is valid (`python scripts/validate_yaml_frontmatter.py`).
-- **Agent not loading (OpenCode):** Confirm `.opencode/agent/<name>.md` exists; run `opencode agent list` to check discovery.
-- **Codex CLI / OpenCode not finding a skill:** Confirm `.agents/skills/<name>/SKILL.md` (Codex CLI) or `.claude/skills/<name>/SKILL.md` (OpenCode) exists; for OpenCode, `opencode debug skill` lists what it actually discovered.
-- **Files out of sync:** `.claude/agents/` + `.claude/skills/` are hand-edited; `.agents/skills/`, `.opencode/agent/`, `.opencode/command/` are hand-mirrored from them (see `CONTRIBUTING.md`) — a mismatch means one of those mirrors wasn't updated after the source changed.
+SHA-256 checksums are provided with each release
+in `SHA256SUMS.txt`.
 
-For further issues: open an issue in the repository.
+The Windows and macOS installers are currently unsigned.
+The macOS installer is not notarized.
+
+Verify the origin and checksum of downloaded packages
+before installing them.
+
+## 6. Common Issues
+
+- **Context not active:** Check that the working directory contains
+  `CLAUDE.md` and `AGENTS.md` at its root.
+- **Skill not found:** Use the exact skill name listed in `SKILLS.md`.
+  Names are kebab-case and lowercase.
+- **Agent not loading (Claude Code):** Confirm that
+  `.claude/agents/<name>.md` exists and its YAML frontmatter is valid.
+  Run `python scripts/validate_yaml_frontmatter.py`.
+- **Agent not loading (OpenCode):** Confirm that
+  `.opencode/agent/<name>.md` exists.
+- **Codex CLI / OpenCode not finding a skill:** Check the corresponding
+  `.agents/skills/` or `.claude/skills/` directory.
+- **Files out of sync:** Agents, skills and commands are manually
+  maintained across the supported platforms.
+  See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Permission denied:** Copy the installed project into a writable
+  workspace instead of editing files in the system installation
+  directory.
+
+## 7. License
+
+Board of Directors is open-source software released under
+the [MIT License](LICENSE).
+
+Copyright (c) 2026 Markus Begerow.
+
+Third-party components and materials remain subject to
+their respective licenses.
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## 8. Support
+
+For questions, bug reports or feature requests, please open
+an issue on GitHub:
+
+https://github.com/markusbegerow/board-of-directors/issues
