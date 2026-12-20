@@ -88,7 +88,17 @@ All agents and skills follow the ruleset in `AGENTS.md` (master, read by Codex C
 
 ## License
 
-Apache-2.0 OR MIT — see `LICENSE`.
+Board of Directors is open-source software released under
+the [MIT License](LICENSE).
+
+Copyright (c) 2026 Markus Begerow.
+
+You are free to use, modify and redistribute this project
+for personal, educational and commercial purposes, subject
+to the terms of the MIT License.
+
+Third-party components and materials remain subject to
+their respective licenses.
 
 ## Further Documents
 
