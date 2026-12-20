@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Verify release version
+        shell: bash
+        run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+
+          if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "Tag does not match VERSION"
+            exit 1
+          fi
+
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v6
+        with:
+          pattern: board-of-directors-*
+          path: release
+          merge-multiple: true
+
+      - name: Verify release packages
+        shell: bash
+        run: |
+          test -s "release/Board-of-Directors-${VERSION}-x64.msi"
+          test -s "release/Board-of-Directors-${VERSION}-macos.pkg"
+          test -s "release/board-of-directors-${VERSION}.zip"
+          test -s "release/board-of-directors-${VERSION}.tar.gz"
+          test -s LICENSE
+          test -s THIRD_PARTY_NOTICES.md
+          ls -lh release/
+
+      - name: Include license documentation
+        run: |
+          cp LICENSE release/LICENSE.txt
+          cp THIRD_PARTY_NOTICES.md release/
+
+      - name: Generate SHA-256 checksums
+        run: |
+          cd release
+          sha256sum *.msi *.pkg *.zip *.tar.gz \
+            LICENSE.txt THIRD_PARTY_NOTICES.md \
+            > SHA256SUMS.txt
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --verify-tag \
+            --draft \
+            --title "Board of Directors $GITHUB_REF_NAME" \
+            --notes "MIT-licensed release with native Windows and macOS installers and cross-platform distribution archives. See CHANGELOG.md for details." \
+            release/*
